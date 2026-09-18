@@ -1,6 +1,46 @@
 export const journeyData = {
   experiences: [
     {
+      id: "studyfirst",
+      role: {
+        id: "Web Developer",
+        en: "Web Developer"
+      },
+      organization: "Studyfirst",
+      employmentType: {
+        id: "Magang",
+        en: "Internship"
+      },
+      logo: "/images/companies/logo-study.jpg",
+      period: {
+        id: "Sep 2026 - Saat ini",
+        en: "Sep 2026 - Present"
+      },
+      location: {
+        id: "Remote",
+        en: "Remote"
+      },
+      highlights: [
+        {
+          id: "Mengembangkan dan memelihara tampilan serta fungsi website resmi",
+          en: "Developing and maintaining the official website interface and functionality"
+        },
+        {
+          id: "Melakukan debugging dan peningkatan performa situs",
+          en: "Performing debugging and website performance optimization"
+        },
+        {
+          id: "Mengimplementasikan fitur baru berdasarkan kebutuhan program",
+          en: "Implementing new features based on program requirements"
+        },
+        {
+          id: "Bekerja sama dengan tim desain dan konten untuk tampilan yang optimal",
+          en: "Collaborating with design and content teams for optimal visual presentation"
+        }
+      ],
+      skills: ["Web Development", "Backend Development", "JavaScript", "HTML", "CSS"]
+    },
+    {
       id: "nomimono",
       role: {
         id: "Frontend Developer",
