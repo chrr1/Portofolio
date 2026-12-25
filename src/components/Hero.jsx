@@ -1,17 +1,29 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { ArrowDown } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { useLanguage } from '../context/LanguageContext';
 import { profileData } from '../data/profile';
 
 export const Hero = () => {
-  const { lang, t } = useLanguage();
+  const { t } = useLanguage();
+  const sectionRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end start'],
+  });
+  const titleY = useTransform(scrollYProgress, [0, 1], [0, -90]);
+  const titleOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0.15]);
+  const imageY = useTransform(scrollYProgress, [0, 1], [0, 50]);
+  const imageOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.2]);
 
   return (
-    <section id="home" className="relative min-h-screen flex flex-col justify-between pt-20 pb-6 px-6 sm:px-12 overflow-hidden bg-zinc-50 text-zinc-950 dark:bg-zinc-950 dark:text-zinc-50 transition-colors duration-300">
+    <section ref={sectionRef} id="home" className="relative min-h-screen flex flex-col justify-between pt-20 pb-6 px-6 sm:px-12 overflow-hidden bg-zinc-50 text-zinc-950 dark:bg-zinc-950 dark:text-zinc-50 transition-colors duration-300">
 
       {/* Center Giant Layered Typography Background */}
-      <div className="absolute top-[26%] sm:top-[34%] md:top-[38%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-full text-center pointer-events-none select-none z-0">
+      <motion.div
+        style={{ y: titleY, opacity: titleOpacity }}
+        className="absolute top-[26%] sm:top-[34%] md:top-[38%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-full text-center pointer-events-none select-none z-0"
+      >
         <motion.h1 
           initial={{ opacity: 0, scale: 0.92, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -20,10 +32,13 @@ export const Hero = () => {
         >
           SOFTWARE<br />ENGINEER
         </motion.h1>
-      </div>
+      </motion.div>
 
       {/* Center Hero Plain Image with Smooth Fade Gradient Mask & Floating Motion */}
-      <div className="relative z-10 flex-1 flex items-end justify-center pt-4 pb-0 my-auto pointer-events-none">
+      <motion.div
+        style={{ y: imageY, opacity: imageOpacity }}
+        className="relative z-10 flex-1 flex items-end justify-center pt-4 pb-0 my-auto pointer-events-none"
+      >
         <motion.div 
           initial={{ opacity: 0, y: 40, scale: 0.95 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -58,7 +73,7 @@ export const Hero = () => {
             </div>
           </motion.div>
         </motion.div>
-      </div>
+      </motion.div>
 
       {/* Bottom Hero Information Grid */}
       <motion.div 

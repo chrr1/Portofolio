@@ -53,8 +53,8 @@ export const journeyData = {
       },
       logo: "/images/companies/logo-nomi.jpg",
       period: {
-        id: "Feb 2026 - Mar 2026 · 2 bln",
-        en: "Feb 2026 - Mar 2026 · 2 mos"
+        id: "Feb 2026 - Feb 2026 · 1 bln",
+        en: "Feb 2026 - Feb 2026 · 1 mos"
       },
       location: {
         id: "Surakarta, Jawa Tengah, Indonesia · Remote",

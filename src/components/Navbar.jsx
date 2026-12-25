@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Sun, Moon, Globe, Menu, X } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 import { useTheme } from '../context/ThemeContext';
 import { useLanguage } from '../context/LanguageContext';
 import { profileData } from '../data/profile';
@@ -10,6 +10,12 @@ export const Navbar = () => {
   const { lang, toggleLanguage } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 160,
+    damping: 28,
+    restDelta: 0.001,
+  });
 
   useEffect(() => {
     const handleScroll = () => {
@@ -47,6 +53,13 @@ export const Navbar = () => {
 
   return (
     <>
+      {/* Top Scroll Progress Indicator */}
+      <motion.div
+        style={{ scaleX }}
+        className="fixed top-0 left-0 right-0 h-[2px] bg-zinc-950 dark:bg-zinc-100 origin-left z-50 pointer-events-none"
+        aria-hidden="true"
+      />
+
       {/* Top Fixed Minimal Navbar Header */}
       <header
         className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${scrolled

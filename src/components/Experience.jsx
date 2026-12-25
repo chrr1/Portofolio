@@ -1,11 +1,21 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { GraduationCap, Gem, Building2 } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { motion, useScroll, useSpring } from 'framer-motion';
 import { useLanguage } from '../context/LanguageContext';
 import { journeyData } from '../data/experience';
 
 export const Experience = () => {
   const { t } = useLanguage();
+  const timelineRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ['start 75%', 'end 65%'],
+  });
+  const timelineScaleY = useSpring(scrollYProgress, {
+    stiffness: 140,
+    damping: 26,
+    restDelta: 0.001,
+  });
 
   const getLogoBgClass = (exp) => {
     if (exp.id === 'electratour' || exp.organization?.toLowerCase().includes('electra')) {
@@ -57,16 +67,22 @@ export const Experience = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           
-          {/* Main Timeline Column with Line & Dots */}
+          {/* Main Timeline Column with Animated Scroll Line & Dots */}
           <div className="lg:col-span-8 space-y-12">
-            <div className="relative border-l border-zinc-200 dark:border-zinc-800 pl-6 sm:pl-8 space-y-12">
+            <div ref={timelineRef} className="relative pl-6 sm:pl-8 space-y-12">
+              <div className="absolute left-0 top-0 bottom-0 w-px bg-zinc-200 dark:bg-zinc-800" aria-hidden="true" />
+              <motion.div
+                style={{ scaleY: timelineScaleY }}
+                className="absolute left-0 top-0 bottom-0 w-px bg-zinc-950 dark:bg-zinc-100 origin-top"
+                aria-hidden="true"
+              />
               {journeyData.experiences.map((exp, idx) => (
                 <motion.div 
                   key={exp.id || idx} 
-                  initial={{ opacity: 0, x: -30 }}
-                  whileInView={{ opacity: 1, x: 0 }}
+                  initial={{ opacity: 0, x: -24, filter: 'blur(6px)' }}
+                  whileInView={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
                   viewport={{ once: true, margin: '-60px' }}
-                  transition={{ duration: 0.7, delay: idx * 0.15, ease: [0.16, 1, 0.3, 1] }}
+                  transition={{ duration: 0.65, delay: idx * 0.12, ease: [0.22, 1, 0.36, 1] }}
                   className="relative group"
                 >
                   {/* Timeline Dot */}
